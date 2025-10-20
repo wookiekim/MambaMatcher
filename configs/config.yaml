@@ -1,0 +1,27 @@
+checkpoint_path: null
+
+model_params:
+  backbone: 'dinov2_vitb14' #'resnet101'
+  luse: null
+  jump_size: 14
+  corr_upsample_size: 1
+  imside: 420
+
+data_module_params:
+  datapath: # path to semantic matching dataset
+  benchmark: 'spair'
+  batch_size: 16
+  augment: True
+  featside: 30
+  imside: 420
+  nworker: 16
+  thres: 'auto'
+
+trainer_params:
+    dirpath: "checkpoints/main_spair_4DDescending"
+    val_check_interval: 1.0
+    patience: 10
+    log_every: 10
+    max_epochs: 100
+    devices: 1
+    debug: False
